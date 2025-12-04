@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mural</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h1>Mural de Recados</h1>
+            <a href="/limpar" style="color: #666; text-decoration: none; font-size: 0.8rem;">[Limpar]</a>
+        </div>
+
+        <p class="subtitle">Coloque seu Nome e Horário</p>
+
+        <form method="POST" class="form-group" style="flex-direction: column;">
+            <input type="text" name="nome" placeholder="Seu Nome (Opcional)" style="margin-bottom: 10px; width: 100%;">
+
+            <div style="display: flex; gap: 10px;">
+                <input type="text" name="recado" placeholder="Digite seu recado..." required autocomplete="off">
+                <button type="submit">Enviar</button>
+            </div>
+        </form>
+
+        <h3>Mensagens Recentes:</h3>
+
+        <ul>
+            {% for item in recados %}
+                <li>
+                    <strong>{{ item.nome }}</strong> <span style="font-size: 0.8em; color: #bbb;">às {{ item.hora }}</span><br>
+                    <span style="font-size: 1.1em;">{{ item.texto }}</span>
+                </li>
+            {% else %}
+                <div class="empty-state">
+                    Nenhum recado ainda.<br>
+                </div>
+            {% endfor %}
+        </ul>
+    </div>
+
+</body>
+</html>
